@@ -5,11 +5,13 @@ class Solution {
         while(len>=0||k>0){
             if(len>=0){
                 k+=num[len];
+                len--;
             }
-            list.add(0,k%10);
-            k=k/10;
-            len--;
+            list.add(k%10);
+            k/=10;
+            
         }
+        Collections.reverse(list);
         return list;
     }
 }
