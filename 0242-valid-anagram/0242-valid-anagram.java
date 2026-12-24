@@ -1,16 +1,22 @@
 class Solution {
     public boolean isAnagram(String s, String t) {
-        if(s.length()!=t.length()) return false;
-        char[] s1=s.toCharArray();
-        char[] s2=t.toCharArray();
-        Arrays.sort(s1);
-        Arrays.sort(s2);
-        for(int i=0;i<s1.length;i++){
-            if(s1[i]!=s2[i]){
-                return false;
-            }
-        }
-        return true;
+       if(s.length()!=t.length()) return false;
 
+       char[] arr1=s.toCharArray();
+       char[] arr2=t.toCharArray();
+
+       Arrays.sort(arr1);
+       Arrays.sort(arr2);
+
+       for(int i=0;i<arr1.length;i++){
+        char ch1=arr1[i];
+        char ch2=arr2[i];
+        if(ch1==ch2){
+            continue;
+        }else{
+            return false;
+        }
+       }
+       return true; 
     }
 }
